@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<main class="container">
+    <h1><%= organizationDetails.name %></h1>
+    <img src="/images/<%= organizationDetails.logo_filename %>" alt="<%= organizationDetails.name %> logo" style="max-width: 250px; height: auto; border-radius: 8px; margin: 15px 0;" />
+    <p><%= organizationDetails.description %></p>
+    <p><strong>Contact Email:</strong> <%= organizationDetails.contact_email %></p>
+
+    <h2>Service Projects</h2>
+    <% if (projects.length > 0) { %>
+        <ul>
+            <% projects.forEach(project => { %>
+                <li>
+                    <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+                    (<%= new Date(project.project_date).toLocaleDateString() %>)
+                </li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <p>No service projects scheduled for this organization yet.</p>
+    <% } %>
+
+    <p style="margin-top: 20px;"><a href="/organizations">&larr; Back to Organizations</a></p>
+</main>
+
+<%- include('partials/footer') %>

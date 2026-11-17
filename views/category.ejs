@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<main class="container">
+    <h1><%= categoryDetails.name %></h1>
+    <p>Service projects in the <strong><%= categoryDetails.name %></strong> category:</p>
+
+    <% if (projects.length > 0) { %>
+        <ul style="margin-top: 20px; line-height: 2;">
+            <% projects.forEach(project => { %>
+                <li>
+                    <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+                    - <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
+                    (<%= new Date(project.project_date).toLocaleDateString() %>)
+                </li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <p>No service projects found for this category.</p>
+    <% } %>
+
+    <p style="margin-top: 25px;"><a href="/categories">&larr; Back to Categories</a></p>
+</main>
+
+<%- include('partials/footer') %>
