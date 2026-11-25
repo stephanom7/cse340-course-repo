@@ -1,4 +1,5 @@
 import express from 'express';
+import session from 'express-session';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { testConnection } from './src/models/db.js';
@@ -15,6 +16,35 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+// Session configuration
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'cse340-secret-key-2026',
+    resave: false,
+    saveUninitialized: true,
+    cookie: { maxAge: 1000 * 60 * 60 }
+}));
+
+// Flash messages middleware
+app.use((req, res, next) => {
+    if (!req.session.flash) {
+        req.session.flash = { success: [], error: [] };
+    }
+    req.flash = (type, message) => {
+        if (!req.session.flash[type]) {
+            req.session.flash[type] = [];
+        }
+        req.session.flash[type].push(message);
+    };
+    res.locals.flash = {
+        success: req.session.flash.success || [],
+        error: req.session.flash.error || []
+    };
+    req.session.flash = { success: [], error: [] };
+    next();
+});
 
 // Use MVC router
 app.use('/', router);

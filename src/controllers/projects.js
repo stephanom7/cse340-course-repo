@@ -1,7 +1,34 @@
-import { getUpcomingProjects, getProjectDetails } from '../models/projects.js';
+import { body, validationResult } from 'express-validator';
+import {
+    getUpcomingProjects,
+    getProjectDetails,
+    createProject,
+    updateProject
+} from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
+import { getAllOrganizations } from '../models/organizations.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
+
+const projectValidation = [
+    body('organizationId')
+        .notEmpty().withMessage('Partner organization is required.')
+        .isInt().withMessage('Invalid organization selected.'),
+    body('title')
+        .trim()
+        .notEmpty().withMessage('Project title is required.')
+        .isLength({ min: 3, max: 200 }).withMessage('Title must be between 3 and 200 characters.'),
+    body('description')
+        .trim()
+        .notEmpty().withMessage('Description is required.'),
+    body('location')
+        .trim()
+        .notEmpty().withMessage('Location is required.')
+        .isLength({ max: 255 }).withMessage('Location cannot exceed 255 characters.'),
+    body('projectDate')
+        .notEmpty().withMessage('Project date is required.')
+        .isISO8601().withMessage('Please provide a valid date.')
+];
 
 const showProjectsPage = async (req, res) => {
     const projects = await getUpcomingProjects(NUMBER_OF_UPCOMING_PROJECTS);
@@ -24,4 +51,93 @@ const showProjectDetailsPage = async (req, res, next) => {
     res.render('project', { title, projectDetails, categories });
 };
 
-export { showProjectsPage, showProjectDetailsPage };
+const showNewProjectForm = async (req, res) => {
+    const organizations = await getAllOrganizations();
+    res.render('new-project', {
+        title: 'Create New Service Project',
+        organizations,
+        organizationId: '',
+        projectTitle: '',
+        description: '',
+        location: '',
+        projectDate: ''
+    });
+};
+
+const processNewProjectForm = async (req, res) => {
+    const errors = validationResult(req);
+    const { organizationId, title, description, location, projectDate } = req.body;
+
+    if (!errors.isEmpty()) {
+        errors.array().forEach(err => req.flash('error', err.msg));
+        const organizations = await getAllOrganizations();
+        return res.status(400).render('new-project', {
+            title: 'Create New Service Project',
+            organizations,
+            organizationId,
+            projectTitle: title,
+            description,
+            location,
+            projectDate
+        });
+    }
+
+    const newId = await createProject(organizationId, title, description, location, projectDate);
+    req.flash('success', 'Service project created successfully!');
+    res.redirect(`/project/${newId}`);
+};
+
+const showEditProjectForm = async (req, res, next) => {
+    const projectId = req.params.id;
+    const project = await getProjectDetails(projectId);
+
+    if (!project) {
+        const err = new Error('Service project not found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const organizations = await getAllOrganizations();
+    res.render('edit-project', {
+        title: 'Edit Service Project',
+        project,
+        organizations
+    });
+};
+
+const processEditProjectForm = async (req, res) => {
+    const errors = validationResult(req);
+    const projectId = req.params.id;
+    const { organizationId, title, description, location, projectDate } = req.body;
+
+    if (!errors.isEmpty()) {
+        errors.array().forEach(err => req.flash('error', err.msg));
+        const organizations = await getAllOrganizations();
+        return res.status(400).render('edit-project', {
+            title: 'Edit Service Project',
+            organizations,
+            project: {
+                project_id: projectId,
+                organization_id: organizationId,
+                title,
+                description,
+                location,
+                project_date: projectDate
+            }
+        });
+    }
+
+    await updateProject(projectId, organizationId, title, description, location, projectDate);
+    req.flash('success', 'Service project updated successfully!');
+    res.redirect(`/project/${projectId}`);
+};
+
+export {
+    projectValidation,
+    showProjectsPage,
+    showProjectDetailsPage,
+    showNewProjectForm,
+    processNewProjectForm,
+    showEditProjectForm,
+    processEditProjectForm
+};

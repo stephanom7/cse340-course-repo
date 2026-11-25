@@ -1,26 +1,23 @@
 <%- include('partials/header') %>
 
 <main class="container">
-    <h1><%= projectDetails.title %></h1>
-    <p><strong>Partner Organization:</strong> <a href="/organization/<%= projectDetails.organization_id %>"><%= projectDetails.organization_name %></a></p>
-    <p><strong>Date:</strong> <%= new Date(projectDetails.project_date).toLocaleDateString() %></p>
-    <p><strong>Location:</strong> <%= projectDetails.location %></p>
-    <p><%= projectDetails.description %></p>
+    <h1><%= title %></h1>
+    <p>Here are our upcoming service projects:</p>
+    <p style="margin: 15px 0;"><a href="/new-project" class="btn-primary">+ Add New Service Project</a></p>
 
-    <div class="project-categories" style="margin-top: 20px;">
-        <strong>Categories:</strong>
-        <% if (categories.length > 0) { %>
-            <% categories.forEach(category => { %>
-                <a href="/category/<%= category.category_id %>" style="display: inline-block; background-color: #e9ecef; color: #212529; padding: 4px 10px; border-radius: 15px; text-decoration: none; margin-right: 8px; font-size: 0.9rem;">
-                    <%= category.name %>
-                </a>
+    <% if (projects.length > 0) { %>
+        <ul style="line-height: 2;">
+            <% projects.forEach(project => { %>
+                <li>
+                    <a href="/project/<%= project.project_id %>"><strong><%= project.title %></strong></a>
+                    — <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
+                    (<%= new Date(project.project_date).toLocaleDateString() %>)
+                </li>
             <% }); %>
-        <% } else { %>
-            <span>Uncategorized</span>
-        <% } %>
-    </div>
-
-    <p style="margin-top: 25px;"><a href="/projects">&larr; Back to Upcoming Projects</a></p>
+        </ul>
+    <% } else { %>
+        <p>No upcoming service projects scheduled at this time.</p>
+    <% } %>
 </main>
 
 <%- include('partials/footer') %>

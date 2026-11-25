@@ -1,14 +1,18 @@
 <%- include('partials/header') %>
 
-<main class="container">
+<section class="container">
     <h1><%= title %></h1>
     <p>Browse service projects by category:</p>
+    <p style="margin: 15px 0;"><a href="/new-category" class="btn-primary">+ Add New Category</a></p>
 
-    <ul>
+    <ul style="line-height: 2;">
         <% categories.forEach(category => { %>
-            <li><a href="/category/<%= category.category_id %>"><strong><%= category.name %></strong></a></li>
+            <li>
+                <a href="/category/<%= category.category_id %>"><strong><%= category.name %></strong></a>
+                — <a href="/edit-category/<%= category.category_id %>">Edit</a>
+            </li>
         <% }); %>
     </ul>
-</main>
+</section>
 
 <%- include('partials/footer') %>

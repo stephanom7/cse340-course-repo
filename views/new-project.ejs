@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<section class="container">
+    <h1><%= title %></h1>
+    <form action="/new-project" method="POST" class="form-card">
+        <div class="form-group">
+            <label for="organizationId">Partner Organization</label>
+            <select id="organizationId" name="organizationId" required>
+                <option value="">-- Select an Organization --</option>
+                <% organizations.forEach(org => { %>
+                    <option value="<%= org.organization_id %>" <%= String(organizationId) === String(org.organization_id) ? 'selected' : '' %>>
+                        <%= org.name %>
+                    </option>
+                <% }); %>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="title">Project Title</label>
+            <input type="text" id="title" name="title" value="<%= projectTitle %>" required maxlength="200">
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" required><%= description %></textarea>
+        </div>
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" value="<%= location %>" required maxlength="255">
+        </div>
+        <div class="form-group">
+            <label for="projectDate">Project Date</label>
+            <input type="date" id="projectDate" name="projectDate" value="<%= projectDate %>" required>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Create Project</button>
+            <a href="/projects" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</section>
+
+<%- include('partials/footer') %>

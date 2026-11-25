@@ -2,6 +2,7 @@
 
 <main class="container">
     <h1><%= categoryDetails.name %></h1>
+    <p style="margin-bottom: 15px;"><a href="/edit-category/<%= categoryDetails.category_id %>" class="btn-secondary">Edit Category</a></p>
     <p>Service projects in the <strong><%= categoryDetails.name %></strong> category:</p>
 
     <% if (projects.length > 0) { %>

@@ -2,6 +2,7 @@
 
 <main class="container">
     <h1><%= projectDetails.title %></h1>
+    <p style="margin-bottom: 15px;"><a href="/edit-project/<%= projectDetails.project_id %>" class="btn-secondary">Edit Project</a></p>
     <p><strong>Partner Organization:</strong> <a href="/organization/<%= projectDetails.organization_id %>"><%= projectDetails.organization_name %></a></p>
     <p><strong>Date:</strong> <%= new Date(projectDetails.project_date).toLocaleDateString() %></p>
     <p><strong>Location:</strong> <%= projectDetails.location %></p>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,3 +21,19 @@
         </nav>
     </header>
     <main class="content-container">
+        <% if (typeof flash !== 'undefined') { %>
+            <% if (flash.success && flash.success.length > 0) { %>
+                <div class="flash-message flash-success">
+                    <% flash.success.forEach(msg => { %>
+                        <p><%= msg %></p>
+                    <% }); %>
+                </div>
+            <% } %>
+            <% if (flash.error && flash.error.length > 0) { %>
+                <div class="flash-message flash-error">
+                    <% flash.error.forEach(msg => { %>
+                        <p><%= msg %></p>
+                    <% }); %>
+                </div>
+            <% } %>
+        <% } %>
