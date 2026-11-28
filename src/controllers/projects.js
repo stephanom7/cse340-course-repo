@@ -5,7 +5,11 @@ import {
     createProject,
     updateProject
 } from '../models/projects.js';
-import { getCategoriesByProjectId } from '../models/categories.js';
+import {
+    getAllCategories,
+    getCategoriesByProjectId,
+    assignCategoriesToProject
+} from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
@@ -132,6 +136,43 @@ const processEditProjectForm = async (req, res) => {
     res.redirect(`/project/${projectId}`);
 };
 
+const showAssignCategoriesForm = async (req, res, next) => {
+    const projectId = req.params.id;
+    const projectDetails = await getProjectDetails(projectId);
+
+    if (!projectDetails) {
+        const err = new Error('Service project not found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const allCategories = await getAllCategories();
+    const assignedCategories = await getCategoriesByProjectId(projectId);
+    const assignedCategoryIds = assignedCategories.map(c => c.category_id);
+
+    res.render('assign-categories', {
+        title: 'Assign Categories to Project',
+        projectDetails,
+        allCategories,
+        assignedCategoryIds
+    });
+};
+
+const processAssignCategoriesForm = async (req, res) => {
+    const projectId = req.params.id;
+    let { categoryIds } = req.body;
+
+    if (!categoryIds) {
+        categoryIds = [];
+    } else if (!Array.isArray(categoryIds)) {
+        categoryIds = [categoryIds];
+    }
+
+    await assignCategoriesToProject(projectId, categoryIds);
+    req.flash('success', 'Project categories updated successfully!');
+    res.redirect(`/project/${projectId}`);
+};
+
 export {
     projectValidation,
     showProjectsPage,
@@ -139,5 +180,7 @@ export {
     showNewProjectForm,
     processNewProjectForm,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
 };

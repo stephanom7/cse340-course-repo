@@ -21,7 +21,8 @@ const organizationValidation = [
         .isEmail().withMessage('Please provide a valid email address.'),
     body('logoFilename')
         .trim()
-        .notEmpty().withMessage('Logo filename is required.')
+        .optional({ checkFalsy: true })
+        .isLength({ max: 255 }).withMessage('Logo filename must not exceed 255 characters.')
 ];
 
 const showOrganizationsPage = async (req, res) => {
@@ -57,7 +58,8 @@ const showNewOrganizationForm = (req, res) => {
 
 const processNewOrganizationForm = async (req, res) => {
     const errors = validationResult(req);
-    const { name, description, contactEmail, logoFilename } = req.body;
+    const { name, description, contactEmail } = req.body;
+    const logoFilename = req.body.logoFilename?.trim() || 'logo.png';
 
     if (!errors.isEmpty()) {
         errors.array().forEach(err => req.flash('error', err.msg));
@@ -66,7 +68,7 @@ const processNewOrganizationForm = async (req, res) => {
             name,
             description,
             contactEmail,
-            logoFilename
+            logoFilename: req.body.logoFilename || ''
         });
     }
 
@@ -94,7 +96,8 @@ const showEditOrganizationForm = async (req, res, next) => {
 const processEditOrganizationForm = async (req, res) => {
     const errors = validationResult(req);
     const organizationId = req.params.id;
-    const { name, description, contactEmail, logoFilename } = req.body;
+    const { name, description, contactEmail } = req.body;
+    const logoFilename = req.body.logoFilename?.trim() || 'logo.png';
 
     if (!errors.isEmpty()) {
         errors.array().forEach(err => req.flash('error', err.msg));
@@ -105,7 +108,7 @@ const processEditOrganizationForm = async (req, res) => {
                 name,
                 description,
                 contact_email: contactEmail,
-                logo_filename: logoFilename
+                logo_filename: req.body.logoFilename || ''
             }
         });
     }

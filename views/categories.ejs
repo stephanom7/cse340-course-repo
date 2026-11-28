@@ -9,7 +9,6 @@
         <% categories.forEach(category => { %>
             <li>
                 <a href="/category/<%= category.category_id %>"><strong><%= category.name %></strong></a>
-                — <a href="/edit-category/<%= category.category_id %>">Edit</a>
             </li>
         <% }); %>
     </ul>

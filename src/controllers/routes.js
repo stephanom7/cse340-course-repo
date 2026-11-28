@@ -16,7 +16,9 @@ import {
     showNewProjectForm,
     processNewProjectForm,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
 } from './projects.js';
 import {
     categoryValidation,
@@ -47,6 +49,8 @@ router.get('/new-project', showNewProjectForm);
 router.post('/new-project', projectValidation, processNewProjectForm);
 router.get('/edit-project/:id', showEditProjectForm);
 router.post('/edit-project/:id', projectValidation, processEditProjectForm);
+router.get('/assign-categories/:id', showAssignCategoriesForm);
+router.post('/assign-categories/:id', processAssignCategoriesForm);
 
 // Categories
 router.get('/categories', showCategoriesPage);
