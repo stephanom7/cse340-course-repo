@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<section class="container">
+    <h1><%= title %></h1>
+    <p>Sign in with your registered email and password.</p>
+
+    <form action="/login" method="POST" class="form-card">
+        <div class="form-group">
+            <label for="email">Email (Username)</label>
+            <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required />
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Login</button>
+            <a href="/register" class="btn-secondary">Create an Account</a>
+        </div>
+    </form>
+</section>
+
+<%- include('partials/footer') %>

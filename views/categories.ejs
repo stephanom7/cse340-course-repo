@@ -3,7 +3,9 @@
 <section class="container">
     <h1><%= title %></h1>
     <p>Browse service projects by category:</p>
-    <p style="margin: 15px 0;"><a href="/new-category" class="btn-primary">+ Add New Category</a></p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p style="margin: 15px 0;"><a href="/new-category" class="btn-primary">+ Add New Category</a></p>
+    <% } %>
 
     <ul style="line-height: 2;">
         <% categories.forEach(category => { %>

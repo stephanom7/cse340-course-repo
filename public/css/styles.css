@@ -227,3 +227,51 @@ h1 {
         justify-content: space-around;
     }
 }
+
+/* Users Table & Role Badges */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+.users-table th,
+.users-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.users-table th {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.users-table tr:hover {
+    background-color: #f1f5f9;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.role-admin {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.role-user {
+    background-color: #e9ecef;
+    color: #495057;
+}

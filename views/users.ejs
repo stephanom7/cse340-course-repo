@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<section class="page-section">
+    <h1><%= title %></h1>
+    <p>All registered system users and their assigned roles:</p>
+
+    <% if (users && users.length > 0) { %>
+        <div class="table-wrapper">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email (Username)</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach(registeredUser => { %>
+                        <tr>
+                            <td><%= registeredUser.name %></td>
+                            <td><%= registeredUser.email %></td>
+                            <td>
+                                <span class="role-badge role-<%= registeredUser.role_name %>">
+                                    <%= registeredUser.role_name %>
+                                </span>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <p>No registered users found.</p>
+    <% } %>
+
+    <p style="margin-top: 1.5rem;">
+        <a href="/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
+    </p>
+</section>
+
+<%- include('partials/footer') %>
