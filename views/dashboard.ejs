@@ -7,6 +7,35 @@
     <p><strong>Username (Email):</strong> <%= email %></p>
     <p><strong>Role:</strong> <span class="role-badge role-<%= role %>"><%= role %></span></p>
 
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dee2e6;">
+        <h3>My Volunteer Projects</h3>
+        <% if (volunteeredProjects && volunteeredProjects.length > 0) { %>
+            <ul style="list-style: none; padding: 0; margin-top: 1rem; display: flex; flex-direction: column; gap: 12px;">
+                <% volunteeredProjects.forEach(project => { %>
+                    <li style="padding: 15px; border: 1px solid #dee2e6; border-radius: 6px; background-color: #fff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <a href="/project/<%= project.project_id %>" style="font-weight: 600; font-size: 1.05rem;">
+                                <%= project.title %>
+                            </a>
+                            <div style="font-size: 0.9rem; color: #555; margin-top: 4px;">
+                                <strong>Organization:</strong> <%= project.organization_name %> |
+                                <strong>Date:</strong> <%= new Date(project.project_date).toLocaleDateString() %> |
+                                <strong>Location:</strong> <%= project.location %>
+                            </div>
+                        </div>
+                        <a href="/project/<%= project.project_id %>/unvolunteer?redirect=dashboard" class="btn-secondary">
+                            Remove Volunteer
+                        </a>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p style="margin-top: 0.75rem; color: #555;">
+                You have not signed up to volunteer for any projects yet. <a href="/projects">Browse upcoming projects</a>.
+            </p>
+        <% } %>
+    </div>
+
     <% if (user && user.role_name === 'admin') { %>
         <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #dee2e6;">
             <h3>Admin Controls</h3>

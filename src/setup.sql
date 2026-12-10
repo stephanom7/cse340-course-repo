@@ -47,6 +47,14 @@ CREATE TABLE IF NOT EXISTS public.users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 7. Project-Volunteer Junction Table
+CREATE TABLE IF NOT EXISTS public.project_volunteer (
+    project_id INTEGER NOT NULL REFERENCES public.project(project_id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
+    volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (project_id, user_id)
+);
+
 -- Seed Data: Organizations
 INSERT INTO public.organization (name, description, contact_email, logo_filename) VALUES
 ('BrightFuture Builders', 'A nonprofit focused on improving community infrastructure through sustainable construction projects.', 'info@brightfuture.org', 'brightfuture-logo.png'),
